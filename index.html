@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chik & Sac - حقائب نسائية</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Cairo',sans-serif}
+body{background:#f6f0f2;color:#333}
+
+/* Header */
+header{
+  background:linear-gradient(90deg,#7a2c4a,#d36c9b);
+  padding:18px;
+  text-align:center;
+  color:#fff;
+  font-size:22px;
+  font-weight:bold
+}
+
+/* Slider */
+.slider{
+  width:100%;
+  height:220px;
+  position:relative;
+  overflow:hidden;
+  margin:15px auto;
+  border-radius:15px
+}
+.slide{
+  position:absolute;
+  width:100%;
+  height:100%;
+  opacity:0;
+  transition:opacity 1s
+}
+.slide.active{opacity:1}
+.slide img{width:100%;height:100%;object-fit:cover}
+
+.arrow{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  background:rgba(0,0,0,.5);
+  color:#fff;
+  border:none;
+  width:35px;
+  height:35px;
+  border-radius:50%;
+  cursor:pointer;
+  font-size:20px;
+  z-index:10
+}
+.arrow.left{right:10px}
+.arrow.right{left:10px}
+
+.dots{
+  position:absolute;
+  bottom:10px;
+  width:100%;
+  text-align:center
+}
+.dot{
+  display:inline-block;
+  width:8px;
+  height:8px;
+  margin:3px;
+  background:#ccc;
+  border-radius:50%;
+  cursor:pointer
+}
+.dot.active{background:#d36c9b}
+
+/* Products */
+.products-container{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:15px;
+  margin:15px
+}
+.card{
+  background:#fff;
+  padding:10px;
+  border-radius:12px;
+  text-align:center;
+  cursor:pointer;
+  box-shadow:0 5px 12px rgba(0,0,0,.1);
+  transition:.3s
+}
+.card img{
+  width:100%;
+  height:150px;
+  object-fit:cover;
+  border-radius:10px
+}
+.card:hover{transform:scale(1.05)}
+.selected-product{
+  border:3px solid #d36c9b;
+  box-shadow:0 0 12px rgba(211,108,155,.7)
+}
+
+/* Form */
+form{
+  background:#fff;
+  margin:15px;
+  padding:20px;
+  border-radius:15px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  box-shadow:0 8px 20px rgba(0,0,0,.1)
+}
+input,select,textarea{
+  padding:10px;
+  border-radius:8px;
+  border:1px solid #ccc
+}
+textarea{min-height:70px;resize:none}
+
+button{
+  background:#d36c9b;
+  color:#fff;
+  padding:12px;
+  border:none;
+  border-radius:10px;
+  font-size:16px;
+  cursor:pointer
+}
+button:hover{background:#b65582}
+button:disabled{
+  background:#ccc;
+  cursor:not-allowed
+}
+
+/* Summary */
+.price-box{
+  background:#fff;
+  margin:15px;
+  padding:15px;
+  border-radius:12px;
+  border:2px solid #d36c9b
+}
+
+@media(max-width:600px){
+  header{font-size:18px}
+  .slider{height:180px}
+  .card img{height:130px}
+}
+</style>
+</head>
+
+<body>
+
+<header>Chik & Sac – حقائب نسائية</header>
+
+<!-- SLIDER -->
+<div class="slider">
+  <button class="arrow left" onclick="prevSlide()">‹</button>
+  <button class="arrow right" onclick="nextSlide()">›</button>
+
+  <div class="slide active"><img src="slide1.jpg"></div>
+  <div class="slide"><img src="slide2.jpg"></div>
+  <div class="slide"><img src="slide3.jpg"></div>
+  <div class="slide"><img src="slide4.jpg"></div>
+  <div class="slide"><img src="slide5.jpg"></div>
+  <div class="slide"><img src="slide6.jpg"></div>
+  <div class="slide"><img src="slide7.jpg"></div>
+  <div class="slide"><img src="slide8.jpg"></div>
+  <div class="slide"><img src="slide9.jpg"></div>
+  <div class="slide"><img src="slide10.jpg"></div>
+
+  <div class="dots"></div>
+</div>
+
+<!-- PRODUCTS -->
+<div class="products-container">
+  <div class="card" onclick="selectProduct(this,'sac celine',3000)">
+    <img src="slide1.jpg">
+    <h3>sac celine</h3>
+    <p>3000 دج</p>
+  </div>
+  <div class="card" onclick="selectProduct(this,'sac dior',2700)">
+    <img src="slide4.jpg">
+    <h3>sac dior</h3>
+    <p>2700 دج</p>
+  </div>
+  <div class="card" onclick="selectProduct(this,'sac prada',3000)">
+    <img src="slide3.jpg">
+    <h3>sac prada</h3>
+    <p>3000 دج</p>
+  </div>
+  <div class="card" onclick="selectProduct(this,'sac basic',2500)">
+    <img src="slide6.jpg">
+    <h3>sac basic</h3>
+    <p>2500 دج</p>
+  </div>
+  <div class="card" onclick="selectProduct(this,'sac chole',2800)">
+    <img src="slide7.jpg">
+    <h3>sac chole</h3>
+    <p>2800 دج</p>
+  </div>
+
+  <!-- إضافات جديدة -->
+  <div class="card" onclick="selectProduct(this,'sac dior',2800)">
+    <img src="slide8.jpg">
+    <h3>sac dior</h3>
+    <p>2800 دج</p>
+  </div>
+  <div class="card" onclick="selectProduct(this,'sac dior',2800)">
+    <img src="slide9.jpg">
+    <h3>sac dior</h3>
+    <p>2800 دج</p>
+  </div>
+  <div class="card" onclick="selectProduct(this,'sac prada',2700)">
+    <img src="slide10.jpg">
+    <h3>sac prada</h3>
+    <p>2700 دج</p>
+  </div>
+</div>
+
+<!-- FORM -->
+<form action="https://formspree.io/f/xeejwnva" method="POST">
+
+<input type="hidden" name="product" id="productField">
+<input type="hidden" name="total_price" id="totalField">
+
+<label>الاسم واللقب</label>
+<input type="text" name="name" required>
+
+<label>رقم الهاتف</label>
+<input type="tel" name="phone" required>
+
+<label>الولاية</label>
+<select id="state" name="state" onchange="updateTotal()" required>
+<option value="">اختر الولاية</option>
+<option value="900">Adrar - 900</option>
+<option value="450">Chlef - 450</option>
+<option value="550">Laghouat - 550</option>
+<option value="450">Oum El Bouaghi - 450</option>
+<option value="450">Batna - 450</option>
+<option value="450">Bejaia - 450</option>
+<option value="550">Biskra - 550</option>
+<option value="650">Bechar - 650</option>
+<option value="450">Blida - 450</option>
+<option value="450">Bouira - 450</option>
+<option value="1050">Tamanrasset - 1050</option>
+<option value="450">Tebessa - 450</option>
+<option value="500">Tlemcen - 500</option>
+<option value="450">Tiaret - 450</option>
+<option value="450">Tizi Ouzou - 450</option>
+<option value="400">Alger - 400</option>
+<option value="550">Djelfa - 550</option>
+<option value="450">Jijel - 450</option>
+<option value="300">Setif - 300</option>
+<option value="550">Saida - 550</option>
+<option value="450">Skikda - 450</option>
+<option value="450">Sidi Bel Abbes - 450</option>
+<option value="450">Annaba - 450</option>
+<option value="450">Guelma - 450</option>
+<option value="450">Constantine - 450</option>
+<option value="450">Medea - 450</option>
+<option value="450">Mostaganem - 450</option>
+<option value="500">MSila - 500</option>
+<option value="450">Mascara - 450</option>
+<option value="600">Ouargla - 600</option>
+<option value="450">Oran - 450</option>
+<option value="450">Bordj Bou Arreridj - 450</option>
+<option value="450">Boumerdes - 450</option>
+<option value="450">El Tarf - 450</option>
+<option value="450">Tissemsilt - 450</option>
+<option value="600">El Oued - 600</option>
+<option value="450">Khenchela - 450</option>
+<option value="450">Souk Ahras - 450</option>
+<option value="450">Tipaza - 450</option>
+<option value="450">Mila - 450</option>
+<option value="600">Ain Defla - 600</option>
+<option value="450">Naama - 450</option>
+<option value="550">Ain Temouchent - 550</option>
+<option value="450">Ghardaia - 450</option>
+<option value="450">Relizane - 450</option>
+<option value="550">Ouled Djellal - 550</option>
+<option value="850">Beni Abbes - 850</option>
+<option value="600">Touggourt - 600</option>
+<option value="600">Djanet - 600</option>
+<option value="600">El Menia - 600</option>
+<option value="600">El Mghair - 600</option>
+<option value="900">In Salah - 900</option>
+<option value="900">In Guezzam - 900</option>
+<option value="900">Timimoun - 900</option>
+<option value="900">Bordj Badji Mokhtar - 900</option>
+</select>
+
+<label>نوع التوصيل</label>
+<select id="delivery" name="delivery" onchange="updateTotal()" required>
+  <option value="0">توصيل للمكتب - 0</option>
+  <option value="600">توصيل للمنزل +600</option>
+</select>
+
+<label>ملاحظات</label>
+<textarea name="notes"></textarea>
+
+<button id="submitBtn" disabled>تأكيد الطلب</button>
+</form>
+
+<div class="price-box">
+  <p>المنتج: <span id="pName">-</span></p>
+  <p>سعر المنتج: <span id="pPrice">0</span></p>
+  <p>سعر التوصيل: <span id="dPrice">0</span></p>
+  <p><b>الإجمالي: <span id="total">0</span></b></p>
+</div>
+
+<script>
+let slides=document.querySelectorAll('.slide');
+let dotsContainer=document.querySelector('.dots');
+let current=0;
+
+slides.forEach((_,i)=>{
+  let d=document.createElement('span');
+  d.className='dot'+(i==0?' active':'');
+  d.onclick=()=>showSlide(i);
+  dotsContainer.appendChild(d);
+});
+let dots=document.querySelectorAll('.dot');
+
+function showSlide(i){
+  slides[current].classList.remove('active');
+  dots[current].classList.remove('active');
+  current=i;
+  slides[current].classList.add('active');
+  dots[current].classList.add('active');
+}
+function nextSlide(){showSlide((current+1)%slides.length)}
+function prevSlide(){showSlide((current-1+slides.length)%slides.length)}
+setInterval(nextSlide,4000);
+
+let productPrice=0,productName='';
+
+function selectProduct(el,name,price){
+  document.querySelectorAll('.card').forEach(c=>c.classList.remove('selected-product'));
+  el.classList.add('selected-product');
+
+  productName=name;
+  productPrice=price;
+
+  document.getElementById('pName').textContent=name;
+  document.getElementById('pPrice').textContent=price+" دج";
+
+  document.getElementById('submitBtn').disabled=false;
+  updateTotal();
+}
+
+function updateTotal(){
+  let state=parseInt(document.getElementById('state').value||0);
+  let delivery=parseInt(document.getElementById('delivery').value||0);
+
+  let deliveryTotal=state+delivery;
+  let total=productPrice+deliveryTotal;
+
+  document.getElementById('dPrice').textContent=deliveryTotal+" دج";
+  document.getElementById('total').textContent=total+" دج";
+
+  document.getElementById('productField').value=productName;
+  document.getElementById('totalField').value=total;
+}
+
+document.querySelector("form").addEventListener("submit",function(e){
+  if(productPrice===0){
+    e.preventDefault();
+    alert("⚠️ يرجى اختيار منتج");
+  }
+});
+</script>
+
+</body>
+</html>
